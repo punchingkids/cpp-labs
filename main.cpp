@@ -1,6 +1,5 @@
 #include <iostream>
 #include <type_traits>
-#include <windows.h>
 #include "MyVector.h"
 #include "MyList.h"
 #include "MyDLList.h"
@@ -78,8 +77,6 @@ void test(T& a) {
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
     MyVector<int> v;
     std::cout << "----Вектор-----" << std::endl;
     test(v);
