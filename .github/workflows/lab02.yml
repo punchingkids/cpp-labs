@@ -1,4 +1,4 @@
-name: 'C++ CI'
+name: 'lab02 CI'
 
 on:
   push:
@@ -24,8 +24,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: ${{ github.run_number }}
-          release_name: Release ${{ github.run_number }}
+          tag_name: lab02-v0.0.${{ github.run_number }}
+          release_name: lab02 Release 0.0.${{ github.run_number }}
           draft: false
           prerelease: false
       - name: Upload Release Asset
