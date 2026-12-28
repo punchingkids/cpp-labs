@@ -1,0 +1,39 @@
+name: 'lab03 CI'
+
+on:
+  push:
+    branches:
+      - lab03_containers
+      - feature/github_actions
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake . -DPATCH_VERSION=${{ github.run_number }}
+      - run: cmake --build .
+      - run: ./lab3
+      - run: cmake --build . --target package
+      - name: Create Release
+        if: github.ref == 'refs/heads/lab03_containers'
+        id: create_release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: lab03-v0.0.${{ github.run_number }}
+          release_name: lab03 Release 0.0.${{ github.run_number }}
+          draft: false
+          prerelease: false
+      - name: Upload Release Asset
+        if: github.ref == 'refs/heads/lab03_containers'
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./lab3-0.0.${{ github.run_number }}-Linux.deb
+          asset_name: lab3-0.0.${{ github.run_number }}-Linux.deb
+          asset_content_type: application/vnd.debian.binary-package
